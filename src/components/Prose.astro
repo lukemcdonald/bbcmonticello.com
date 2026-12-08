@@ -1,17 +1,12 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 
-type WrapperTag = 'div' | 'section' | 'article' | 'main'
+type Props = HTMLAttributes<'div'>
 
-interface Props extends HTMLAttributes<WrapperTag> {
-  as?: WrapperTag
-  class?: string
-}
-
-const { as: Component = 'div', class: className, ...delegated } = Astro.props satisfies Props
+const { class: className, ...delegated } = Astro.props
 ---
 
-<Component
+<div
   {...delegated}
   class:list={[
     'prose',
@@ -33,4 +28,4 @@ const { as: Component = 'div', class: className, ...delegated } = Astro.props sa
   ]}
 >
   <slot />
-</Component>
+</div>

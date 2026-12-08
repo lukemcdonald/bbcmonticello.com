@@ -3,7 +3,7 @@ export interface Props {
   class?: string
 }
 
-const { class: className, ...props } = Astro.props
+const { class: className } = Astro.props
 ---
 
 <svg
@@ -15,7 +15,6 @@ const { class: className, ...props } = Astro.props
   class={className}
   role="img"
   aria-label="Menu"
-  {...props}
 >
   <path
     stroke-linecap="round"
