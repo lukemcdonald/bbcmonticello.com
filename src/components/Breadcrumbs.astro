@@ -24,12 +24,9 @@ const { links } = Astro.props
               <span>
                 <a href={link.href}>{link.label}</a>
               </span>
-              <span class="sep">⟩</span>
+              <span>⟩</span>
             </>
-          : <span
-              class="breadcrumb_last"
-              aria-current="page"
-            >
+          : <span aria-current="page">
               {link.label}
             </span>
           }

@@ -14,10 +14,7 @@ const { prose = true, title } = Astro.props
   {title ?
     <WidgetTitle>{title}</WidgetTitle>
   : null}
-  <Prose
-    as="div"
-    class:list={[!prose ? 'not-prose' : null]}
-  >
+  <Prose class:list={[!prose ? 'not-prose' : null]}>
     <slot />
   </Prose>
 </div>

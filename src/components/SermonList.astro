@@ -9,8 +9,7 @@ const dateFormat = {
 } as const
 
 const sermons = (await getCollection('sermons'))
-  .slice()
-  .sort((left, right) => right.data.published.valueOf() - left.data.published.valueOf())
+  .toSorted((left, right) => right.data.published.valueOf() - left.data.published.valueOf())
   .slice(0, 12)
 ---
 
