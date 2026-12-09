@@ -6,8 +6,6 @@ dist/
 .cache/
 
 # Lock files (usually not relevant for code discussions)
-package-lock.json
-yarn.lock
 pnpm-lock.yaml
 
 # System files
@@ -18,12 +16,6 @@ Thumbs.db
 *.log
 *.tmp
 *.temp
-
-# Coverage and test artifacts
-coverage/
-.nyc_output/
-test-results/
-playwright-report/
 
 # IDE and editor files
 .vscode/settings.json

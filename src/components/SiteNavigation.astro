@@ -14,19 +14,14 @@ const links = [
   { href: '/contact', label: 'Contact' },
 ]
 
-function isActiveLink(href: string, currentPath: string): boolean {
-  const current = normalizePath(currentPath)
-  const target = normalizePath(href)
+const current = normalizePath(pathname)
 
-  if (target === '/') {
+function isActiveLink(href: string): boolean {
+  if (href === '/') {
     return current === '/'
   }
 
-  return current === target || current.startsWith(`${target}/`)
-}
-
-function isCurrentPage(href: string, currentPath: string): boolean {
-  return normalizePath(href) === normalizePath(currentPath)
+  return current === href || current.startsWith(`${href}/`)
 }
 ---
 
@@ -55,8 +50,8 @@ function isCurrentPage(href: string, currentPath: string): boolean {
         class="absolute top-full right-0 left-0 list-none divide-y divide-gray-100 bg-gray-200 font-sans lg:static lg:-mx-4 lg:flex lg:divide-y-0 lg:bg-transparent lg:text-inherit lg:shadow-none"
       >
         {links.map((link) => {
-          const isActive = isActiveLink(link.href, pathname)
-          const isCurrent = isCurrentPage(link.href, pathname)
+          const isActive = isActiveLink(link.href)
+          const isCurrent = current === link.href
 
           return <li class:list={['relative', isActive ? 'text-primary-500' : '']}>
             <a

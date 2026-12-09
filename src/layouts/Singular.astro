@@ -1,5 +1,4 @@
 ---
-import EntryTitle from '@/components/entry/EntryTitle.astro'
 import Prose from '@/components/Prose.astro'
 import Base from '@/layouts/Base.astro'
 
@@ -27,10 +26,16 @@ const breadcrumbs = [
 >
   <article>
     <header>
-      <EntryTitle>{title}</EntryTitle>
+      <h1 class="font-sans text-xl leading-snug font-bold break-words text-gray-900 sm:text-4xl">
+        {title}
+      </h1>
     </header>
     <Prose class="mt-6">
       <slot />
     </Prose>
   </article>
+  <slot
+    name="sidebar"
+    slot="sidebar"
+  />
 </Base>
