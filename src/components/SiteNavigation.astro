@@ -76,18 +76,18 @@ function isActiveLink(href: string): boolean {
 </section>
 
 <script>
-  const nav = document.getElementById('site-nav')
-  const toggle = document.getElementById('nav-toggle')
+  const nav = document.querySelector('#site-nav')
+  const toggle = document.querySelector<HTMLButtonElement>('#nav-toggle')
 
   if (nav && toggle) {
     const menu = nav
     const trigger = toggle
 
-    function isExpanded() {
+    const isExpanded = () => {
       return trigger.getAttribute('aria-expanded') === 'true'
     }
 
-    function setExpanded(expanded: boolean) {
+    const setExpanded = (expanded: boolean) => {
       menu.classList.toggle('hidden', !expanded)
       trigger.setAttribute('aria-expanded', String(expanded))
     }

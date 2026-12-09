@@ -1,11 +1,8 @@
 {
   "name": "@bbcmonticello/site",
-  "type": "module",
   "version": "0.0.1",
   "private": true,
-  "engines": {
-    "node": ">=24.0.0"
-  },
+  "type": "module",
   "scripts": {
     "astro": "astro",
     "audit:code": "fallow audit && fallow health --score --hotspots --summary",
@@ -14,11 +11,11 @@
     "deploy:prod": "netlify deploy --build --prod",
     "dev": "astro dev",
     "dev:netlify": "netlify dev",
-    "fix": "pnpm run lint:fix && pnpm run format:fix",
-    "format:check": "prettier . --check --ignore-unknown",
-    "format:fix": "prettier . --write --ignore-unknown",
-    "lint": "eslint ./src --report-unused-disable-directives",
-    "lint:fix": "eslint ./src --fix --report-unused-disable-directives",
+    "fix": "ultracite fix",
+    "format:check": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "preinstall": "npx only-allow pnpm",
     "preview": "netlify deploy --build --message \"preview $(git rev-parse --short HEAD)\"",
     "start": "pnpm run dev",
@@ -36,18 +33,15 @@
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "eslint": "^10.15.0",
-    "eslint-plugin-astro": "^3.2.1",
-    "eslint-plugin-jsx-a11y-x": "^0.2.0",
-    "eslint-plugin-perfectionist": "^5.14.0",
     "fallow": "^3.43.2",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.73.0"
+    "ultracite": "^8.3.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   },
   "packageManager": "pnpm@12.4.2"
 }

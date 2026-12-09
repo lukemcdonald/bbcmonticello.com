@@ -8,7 +8,8 @@ const dateFormat = {
   year: 'numeric',
 } as const
 
-const sermons = (await getCollection('sermons'))
+const allSermons = await getCollection('sermons')
+const sermons = allSermons
   .toSorted((left, right) => right.data.published.valueOf() - left.data.published.valueOf())
   .slice(0, 12)
 ---
@@ -89,7 +90,7 @@ const sermons = (await getCollection('sermons'))
     link.replaceWith(iframe)
   }
 
-  document.querySelectorAll<HTMLAnchorElement>('[data-youtube-id]').forEach((link) => {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-youtube-id]')) {
     link.addEventListener('click', (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return
@@ -98,5 +99,5 @@ const sermons = (await getCollection('sermons'))
       event.preventDefault()
       loadEmbed(link)
     })
-  })
+  }
 </script>
