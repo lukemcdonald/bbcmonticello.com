@@ -1,20 +1,18 @@
 ---
 import Prose from '@/components/Prose.astro'
-import WidgetTitle from '@/components/widget/WidgetTitle.astro'
 
 export interface Props {
-  prose?: boolean
-  title?: string
+  title: string
 }
 
-const { prose = true, title } = Astro.props
+const { title } = Astro.props
 ---
 
 <div class="text-base">
-  {title ?
-    <WidgetTitle>{title}</WidgetTitle>
-  : null}
-  <Prose class:list={[!prose ? 'not-prose' : null]}>
+  <h2 class="mb-6 font-sans text-sm font-bold tracking-widest text-gray-900 uppercase">
+    {title}
+  </h2>
+  <Prose>
     <slot />
   </Prose>
 </div>
