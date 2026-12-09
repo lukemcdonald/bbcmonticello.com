@@ -14,8 +14,8 @@ const links = [
   { href: '/contact', label: 'Contact' },
 ]
 
-function isActiveLink(href: string, pathname: string): boolean {
-  const current = normalizePath(pathname)
+function isActiveLink(href: string, currentPath: string): boolean {
+  const current = normalizePath(currentPath)
   const target = normalizePath(href)
 
   if (target === '/') {
@@ -25,8 +25,8 @@ function isActiveLink(href: string, pathname: string): boolean {
   return current === target || current.startsWith(`${target}/`)
 }
 
-function isCurrentPage(href: string, pathname: string): boolean {
-  return normalizePath(href) === normalizePath(pathname)
+function isCurrentPage(href: string, currentPath: string): boolean {
+  return normalizePath(href) === normalizePath(currentPath)
 }
 ---
 
@@ -81,18 +81,18 @@ function isCurrentPage(href: string, pathname: string): boolean {
 </section>
 
 <script>
-  const nav = document.getElementById('site-nav')
-  const toggle = document.getElementById('nav-toggle')
+  const nav = document.querySelector('#site-nav')
+  const toggle = document.querySelector<HTMLButtonElement>('#nav-toggle')
 
   if (nav && toggle) {
     const menu = nav
     const trigger = toggle
 
-    function isExpanded() {
+    const isExpanded = () => {
       return trigger.getAttribute('aria-expanded') === 'true'
     }
 
-    function setExpanded(expanded: boolean) {
+    const setExpanded = (expanded: boolean) => {
       menu.classList.toggle('hidden', !expanded)
       trigger.setAttribute('aria-expanded', String(expanded))
     }

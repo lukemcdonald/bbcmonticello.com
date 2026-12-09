@@ -1,5 +1,6 @@
 import { z } from 'astro/zod'
 import { defineCollection } from 'astro:content'
+import { setTimeout as sleep } from 'node:timers/promises'
 
 const YOUTUBE_FEED_URL =
   'https://www.youtube.com/feeds/videos.xml?channel_id=UCmrgfWhOUByJrLlSVz3sVgA'
@@ -14,7 +15,7 @@ function decodeXmlEntities(value: string) {
 }
 
 function tagText(xml: string, tag: string) {
-  const match = xml.match(new RegExp(`<${tag}>([^<]*)</${tag}>`))
+  const match = xml.match(new RegExp(`<${tag}>([^<]*)</${tag}>`, 'u'))
 
   if (!match?.[1]) {
     return
@@ -27,7 +28,7 @@ function parseEntry(entry: string) {
   const item = {
     id: tagText(entry, 'yt:videoId'),
     published: tagText(entry, 'published'),
-    thumbnail: entry.match(/<media:thumbnail\b[^>]*\burl="([^"]+)"/)?.[1],
+    thumbnail: entry.match(/<media:thumbnail\b[^>]*\burl="(?<url>[^"]+)"/u)?.groups?.url,
     title: tagText(entry, 'title'),
     videoId: tagText(entry, 'yt:videoId'),
   }
@@ -85,6 +86,7 @@ async function requestYoutubeFeed() {
 async function fetchYoutubeFeed() {
   let cause: unknown
 
+  // oxlint-disable no-await-in-loop -- retries must run in sequence
   for (let attempt = 1; attempt <= FEED_ATTEMPTS; attempt += 1) {
     try {
       return await requestYoutubeFeed()
@@ -92,16 +94,15 @@ async function fetchYoutubeFeed() {
       cause = error
 
       if (attempt < FEED_ATTEMPTS) {
-        await new Promise((resolve) => {
-          setTimeout(resolve, 500 * attempt)
-        })
+        await sleep(500 * attempt)
       }
     }
   }
 
+  // oxlint-enable no-await-in-loop
   throw new Error(
     `Failed to load the sermons feed after ${FEED_ATTEMPTS} attempts: ${feedErrorDetail(cause)}`,
-    { cause },
+    { cause }
   )
 }
 
