@@ -32,10 +32,7 @@ export const SITE_TITLE = 'Berean Bible Church'
 export const SITE_WORSHIP = {
   sundayEvening: {
     calendarNote: 'Every Sunday evening (except first Sunday of the month)',
-    closes: '19:00',
-    dayOfWeek: 'Sunday',
     location: 'Located at the Berean Bible Church building',
-    opens: '18:00',
     timeRange: '6:00-7:00 p.m.',
   },
   sundayMorning: {

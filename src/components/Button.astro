@@ -1,28 +1,14 @@
 ---
 export interface Props {
-  class?: string
-  disabled?: boolean
-  to?: string
+  to: string
 }
 
-const { class: className, to, ...props } = Astro.props
-const styles = {
-  base: 'not-prose inline-flex items-center justify-center px-4 py-2 text-base rounded-md shadow-xs text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 hover:no-underline font-sans',
-}
+const { to } = Astro.props
 ---
 
-{to ?
-  <a
-    class:list={[styles.base, className]}
-    href={to}
-    {...props}
-  >
-    <slot />
-  </a>
-: <button
-    class:list={[styles.base, className]}
-    {...props}
-  >
-    <slot />
-  </button>
-}
+<a
+  class="not-prose inline-flex items-center justify-center rounded-md bg-primary-600 px-4 py-2 font-sans text-base text-white shadow-xs hover:bg-primary-700 hover:no-underline focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:outline-none"
+  href={to}
+>
+  <slot />
+</a>
