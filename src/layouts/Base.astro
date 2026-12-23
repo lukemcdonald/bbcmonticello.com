@@ -31,14 +31,12 @@ const hasMain = Astro.slots.has('default')
         <slot name="header" />
       </Header>
       <div id="content">
-        <div
-          class="grid grid-cols-1 gap-x-32 px-6 md:grid-cols-2 lg:grid-cols-3 2xl:container 2xl:mx-auto"
-        >
-          {hasMain ?
+        <div class="grid grid-cols-1 gap-x-32 px-6 md:grid-cols-2 lg:grid-cols-3 2xl:container 2xl:mx-auto">
+          {hasMain ? (
             <main class="relative py-8 md:col-span-2 lg:py-16">
               <slot />
             </main>
-          : null}
+          ) : null}
           <slot name="sidebar" />
         </div>
       </div>

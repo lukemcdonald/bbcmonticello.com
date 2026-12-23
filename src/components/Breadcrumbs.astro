@@ -11,25 +11,22 @@ export interface Props {
 const { links } = Astro.props
 ---
 
-<section
-  class="relative bg-secondary-200 py-4 font-sans text-xs tracking-widest text-secondary-800 uppercase"
->
+<section class="relative bg-secondary-200 py-4 font-sans text-xs tracking-widest text-secondary-800 uppercase">
   <div class="flex gap-3 px-6 2xl:container 2xl:mx-auto">
     {links.map((link: Breadcrumb, idx: number) => {
       const isLast = idx === links.length - 1
       return (
         <>
-          {!isLast ?
+          {!isLast ? (
             <>
               <span>
                 <a href={link.href}>{link.label}</a>
               </span>
               <span>⟩</span>
             </>
-          : <span aria-current="page">
-              {link.label}
-            </span>
-          }
+          ) : (
+            <span aria-current="page">{link.label}</span>
+          )}
         </>
       )
     })}
