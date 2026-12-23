@@ -11,7 +11,7 @@ const styles = {
 }
 ---
 
-{to ?
+{to ? (
   <a
     class:list={[styles.base, className]}
     href={to}
@@ -19,10 +19,11 @@ const styles = {
   >
     <slot />
   </a>
-: <button
+) : (
+  <button
     class:list={[styles.base, className]}
     {...props}
   >
     <slot />
   </button>
-}
+)}

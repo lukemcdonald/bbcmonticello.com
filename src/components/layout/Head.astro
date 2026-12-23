@@ -1,6 +1,5 @@
 ---
 import '@/styles/global.css'
-
 import { HEIGHT, WIDTH } from 'astro-og-kit'
 import OgMeta from 'astro-og-kit/OgMeta.astro'
 import { Font, getImage } from 'astro:assets'
@@ -28,14 +27,14 @@ const defaultOgImage = await getImage({
 })
 const fallbackOgImageUrl = new URL(defaultOgImage.src, site).href
 const churchJsonLd =
-  canonicalPath === '/' ?
-    JSON.stringify(
-      getChurchJsonLd({
-        image: new URL(og.path(canonicalPath), site).href,
-        url: pageUrl.href,
-      }),
-    )
-  : null
+  canonicalPath === '/'
+    ? JSON.stringify(
+        getChurchJsonLd({
+          image: new URL(og.path(canonicalPath), site).href,
+          url: pageUrl.href,
+        })
+      )
+    : null
 ---
 
 <head>

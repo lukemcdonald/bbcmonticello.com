@@ -10,9 +10,7 @@ const today = new Date()
 
   <aside id="footer-widgets">
     <div class="px-6 2xl:container 2xl:mx-auto">
-      <div
-        class="grid grid-cols-1 gap-6 border-t border-gray-200 py-8 md:grid-cols-3 md:gap-16 lg:py-16"
-      >
+      <div class="grid grid-cols-1 gap-6 border-t border-gray-200 py-8 md:grid-cols-3 md:gap-16 lg:py-16">
         <Widget title="Who We Are">
           <p>
             We are a family of believers who seek to honor God in our daily lives by focusing on
@@ -31,9 +29,13 @@ const today = new Date()
         <Widget title="Sunday Worship">
           <p>
             Sundays at
-            {SITE_WORSHIP.sundayMorning.homeStart}<br /><a href={SITE_MAPS_URL}
-              >{SITE_ADDRESS.street}<br />{SITE_ADDRESS_LOCALITY}</a
-            >
+            {SITE_WORSHIP.sundayMorning.homeStart}
+            <br />
+            <a href={SITE_MAPS_URL}>
+              {SITE_ADDRESS.street}
+              <br />
+              {SITE_ADDRESS_LOCALITY}
+            </a>
           </p>
           <p class="text-sm text-gray-600">{SITE_ADDRESS.roadNote}</p>
         </Widget>

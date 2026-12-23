@@ -29,9 +29,7 @@ function isActiveLink(href: string): boolean {
   id="primary-nav"
   class="sticky top-0 z-30 bg-white text-gray-900 shadow-sm"
 >
-  <div
-    class="flex items-center justify-between py-1 pr-2 lg:px-6 lg:py-0 2xl:container 2xl:mx-auto"
-  >
+  <div class="flex items-center justify-between py-1 pr-2 lg:px-6 lg:py-0 2xl:container 2xl:mx-auto">
     <button
       id="nav-toggle"
       class="flex items-center gap-1 rounded-none bg-transparent px-3 py-2 font-sans leading-none text-gray-900 uppercase focus:text-primary-600 lg:hidden"
@@ -46,22 +44,22 @@ function isActiveLink(href: string): boolean {
       class="hidden lg:block"
       aria-label="Primary"
     >
-      <ul
-        class="absolute top-full right-0 left-0 list-none divide-y divide-gray-100 bg-gray-200 font-sans lg:static lg:-mx-4 lg:flex lg:divide-y-0 lg:bg-transparent lg:text-inherit lg:shadow-none"
-      >
+      <ul class="absolute top-full right-0 left-0 list-none divide-y divide-gray-100 bg-gray-200 font-sans lg:static lg:-mx-4 lg:flex lg:divide-y-0 lg:bg-transparent lg:text-inherit lg:shadow-none">
         {links.map((link) => {
           const isActive = isActiveLink(link.href)
           const isCurrent = current === link.href
 
-          return <li class:list={['relative', isActive ? 'text-primary-500' : '']}>
-            <a
-              aria-current={isCurrent ? 'page' : undefined}
-              class="relative block px-4 py-4 text-sm leading-tight tracking-widest uppercase hover:text-primary-500"
-              href={link.href}
-            >
-              {link.label}
-            </a>
-          </li>
+          return (
+            <li class:list={['relative', isActive ? 'text-primary-500' : '']}>
+              <a
+                aria-current={isCurrent ? 'page' : undefined}
+                class="relative block px-4 py-4 text-sm leading-tight tracking-widest uppercase hover:text-primary-500"
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            </li>
+          )
         })}
       </ul>
     </nav>
