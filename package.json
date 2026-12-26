@@ -33,12 +33,12 @@
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "fallow": "^3.58.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
+    "fallow": "^3.59.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "ultracite": "^8.3.2"
+    "ultracite": "^8.4.1"
   },
   "engines": {
     "node": ">=24.0.0"
