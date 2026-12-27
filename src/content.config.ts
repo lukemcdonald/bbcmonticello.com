@@ -30,7 +30,6 @@ function parseEntry(entry: string) {
     published: tagText(entry, 'published'),
     thumbnail: entry.match(/<media:thumbnail\b[^>]*\burl="(?<url>[^"]+)"/u)?.groups?.url,
     title: tagText(entry, 'title'),
-    videoId: tagText(entry, 'yt:videoId'),
   }
 
   if (Object.values(item).some((value) => !value)) {
@@ -42,7 +41,6 @@ function parseEntry(entry: string) {
     published: string
     thumbnail: string
     title: string
-    videoId: string
   }
 }
 
@@ -120,7 +118,6 @@ const sermons = defineCollection({
     published: z.coerce.date(),
     thumbnail: z.url(),
     title: z.string(),
-    videoId: z.string(),
   }),
 })
 

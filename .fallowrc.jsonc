@@ -2,8 +2,6 @@
   "$schema": "./node_modules/fallow/schema.json",
   "entry": ["astro.config.mjs", "src/content.config.ts"],
   "ignoreDependencies": [
-    // Resolved by Tailwind's CSS/config pipeline rather than JS imports.
-    "@tailwindcss/typography",
     // Used by Astro's image pipeline (astro:assets) without a JS import.
     "sharp",
   ],

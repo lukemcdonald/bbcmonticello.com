@@ -20,18 +20,18 @@ A small church site set like a printed bulletin in burgundy and wheat. Words fir
 Reuse these; copy from the file instead of inventing variants.
 
 - Layouts: `Base` (header and sidebar slots), `Singular` (title plus `Prose`).
-- Shell pieces: `Html`, `Head`, `Body`, `Header`, `Content`, `Main`, `Sidebar`, `Footer`. `Head` owns all meta tags.
+- Shell pieces: `Head`, `Header`, `Sidebar`, `Footer`. `Head` owns all meta tags.
 - Masthead: `SiteNavigation`, `SiteIdentity`, `Logo`, `Breadcrumbs`, `Hero`.
-- Type: `EntryTitle`, `Lead`, `Prose`.
+- Type: `Lead`, `Prose`.
 - Actions: `Button` (`to` renders a link).
-- Widgets: `Widget`, `WidgetTitle`, `WidgetNav`.
+- Widgets: `Widget`, `WidgetNav`.
 - Site data: church name, address, worship times, and links from `src/config.ts`.
 
 ## Do's and Don'ts
 
-- Do build pages on `Singular`, or on `Base` with its slots. Don't rebuild `Html`, `Head`, `Header` or `Footer` inside a page.
-- Do put body content in `Prose` and opt out with `not-prose` (or `Widget prose={false}`). Don't restyle paragraphs, headings or links inside prose with one-off classes.
-- Do use `Button`, `Lead`, `EntryTitle` and `Widget`/`WidgetNav`. Don't add a second button style, title style or card component.
+- Do build pages on `Singular`, or on `Base` with its slots. Don't rebuild `Head`, `Header` or `Footer` inside a page.
+- Do put body content in `Prose` and opt out with `not-prose`. Don't restyle paragraphs, headings or links inside prose with one-off classes.
+- Do use `Button`, `Lead` and `Widget`/`WidgetNav`. Don't add a second button style, title style or card component.
 - Do use the `primary-*`, `secondary-*` and `gray-*` theme utilities. Don't hard-code hex values in components or reach for other Tailwind palettes.
 - Do keep `src/og.ts` colors in step with `global.css` when the palette changes; it is the one place hex values are expected.
 - Do wrap full-width bands' inner content in `px-6 2xl:container 2xl:mx-auto`. Don't invent a new container width.

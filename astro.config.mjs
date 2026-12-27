@@ -31,10 +31,7 @@ export default defineConfig({
       weights: [400, 700],
     },
   ],
-  image: {
-    layout: 'constrained',
-    responsiveStyles: false,
-  },
+  image: { layout: 'constrained' },
   integrations: [mdx(), ogKit(og), sitemap()],
   prefetch: true,
   site: 'https://bbcmonticello.com/',

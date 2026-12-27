@@ -2,8 +2,6 @@ import type { APIRoute } from 'astro'
 
 import { SITE_DESCRIPTION, SITE_THEME_COLOR, SITE_TITLE } from '@/config'
 
-export const prerender = true
-
 export const GET: APIRoute = () => {
   const body = JSON.stringify({
     background_color: SITE_THEME_COLOR.light,
