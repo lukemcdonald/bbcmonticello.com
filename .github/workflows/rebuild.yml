@@ -12,6 +12,9 @@ concurrency:
   cancel-in-progress: true
   group: ${{ github.workflow }}
 
+# Only calls the Netlify build hook
+permissions: {}
+
 jobs:
   rebuild:
     name: Trigger Netlify
