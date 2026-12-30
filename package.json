@@ -34,7 +34,7 @@
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@thelukemcdonald/config": "^1.0.0",
-    "fallow": "^3.59.1",
+    "fallow": "^4.1.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "tailwindcss": "^4.3.5",
