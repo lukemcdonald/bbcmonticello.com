@@ -9,32 +9,13 @@ on:
       - synchronize
 
 concurrency:
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: true
   group: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  pull-requests: read
+
 jobs:
-  pr-title:
-    name: Title
-    permissions:
-      pull-requests: read
-    runs-on: ubuntu-latest
-    steps:
-      - uses: amannn/action-semantic-pull-request@v6
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          disallowScopes: |
-            .+
-          requireScope: false
-          types: |
-            build
-            chore
-            ci
-            docs
-            feat
-            fix
-            perf
-            refactor
-            revert
-            style
-            test
+  pr:
+    name: PR
+    uses: lukemcdonald/config/.github/workflows/pr-title.yml@bea3bce74698ef22fd2d698da11a75aa3b26b567
